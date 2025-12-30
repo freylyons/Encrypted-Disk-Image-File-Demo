@@ -10,7 +10,8 @@
       system = "x86_64-linux";
       pkgs = import nixpkgs { inherit system; overlays = []; };
     in {
-    devShells.${system}.just = with pkgs; mkShell {
+    devShells.${system} = {
+      just = with pkgs; mkShell {
         buildInputs = [
           just
         ];
@@ -19,6 +20,7 @@
         '';
       };
 
-    devshells.${system}.default = self.devshells.${system}.just;
+      default = self.devShells.${system}.just; 
+    };
   };
 }
